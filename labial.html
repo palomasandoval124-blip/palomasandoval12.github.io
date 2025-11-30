@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <link rel="stylesheet" type="text/css" href="proyecto.html">
+  <style>
+    /* 🎨 CSS integrado */
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+    }
+
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 1em;
+      text-align: center;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2em;
+    }
+
+    .productos {
+      background-color: #f7f7f7;
+      padding: 1em;
+      margin-bottom: 2em;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 320px;
+    }
+
+    .producto {
+      margin-bottom: 1em;
+      padding: 1em;
+      border-bottom: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .producto img {
+      width: 100px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-right: 20px;
+    }
+
+    .agregar-al-carrito {
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .agregar-al-carrito:hover {
+      background-color: #3e8e41;
+    }
+
+    .carrito {
+      background-color: #f7f7f7;
+      padding: 1em;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 320px;
+    }
+
+    #carrito {
+      padding: 1em;
+      min-height: 50px;
+    }
+
+    #total {
+      font-weight: bold;
+      font-size: 18px;
+      text-align: right;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>maquillista paloma💋💄</h1>
+  </header>
+
+  <main>
+    <!-- 🛒 Sección de productos -->
+    <div class="productos">
+      <h2>LABIAL</h2>
+
+      <div class="producto">
+        <img src="g.jpg" alt="Producto rosa">
+        <p>Producto 1 rosa - $1500</p>
+        <button class="agregar-al-carrito" data-producto="Producto 1 rosa" data-precio="1500">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <img src="gg.jpg" alt="Producto 2">
+        <p>Producto 2 rosa mas bajito - $2000</p>
+        <button class="agregar-al-carrito" data-producto="Producto 2 cafe" data-precio="2000">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <img src="ggg.jpg" alt="Producto 3">
+        <p>Producto 3 rosa fuerte - $1300</p>
+        <button class="agregar-al-carrito" data-producto="Producto 3 azul" data-precio="1300">
+          Agregar
+        </button>
+      </div>
+    </div>
+     <div class="producto">
+        <img src="gggg.jpg" alt="Producto 2">
+        <p>Producto 4 rosita fresita - $1000</p>
+        <button class="agregar-al-carrito" data-producto="Producto 2 cafe" data-precio="1000">
+          Agregar
+        </button>
+      </div>
+       <div class="producto">
+        <img src="ggggg.jpg" alt="Producto 2">
+        <p>Producto 5 morado - $800</p>
+        <button class="agregar-al-carrito" data-producto="Producto 2 cafe" data-precio="800">
+          Agregar
+        </button>
+      </div>
+       <div class="producto">
+        <img src="gggggg.jpg" alt="Producto 2">
+        <p>Producto 6 cafe - $3500</p>
+        <button class="agregar-al-carrito" data-producto="Producto 2 cafe" data-precio="3500">
+          Agregar
+        </button>
+      </div>
+       <div class="producto">
+        <img src="ggggggg.jpg" alt="Producto 2">
+        <p>Producto 7 cafe fuerte - $2500</p>
+        <button class="agregar-al-carrito" data-producto="Producto 2 cafe" data-precio="2500">
+          Agregar
+        </button>
+      </div>
+       <div class="producto">
+        <img src="gggggggg.jpg" alt="Producto 2">
+        <p>Producto 8 morado bajito - $2500</p>
+        <button class="agregar-al-carrito" data-producto="Producto 2 cafe" data-precio="2500">
+          Agregar
+        </button>
+      </div>
+       <div class="producto">
+        <img src="ggggggggg.jpg" alt="Producto 2">
+        <p>Producto 9 rosa fuerte - $900</p>
+        <button class="agregar-al-carrito" data-producto="Producto 2 cafe" data-precio="900">
+          Agregar
+        </button>
+      </div>
+       <div class="producto">
+        <img src="gggggggggg.jpg" alt="Producto 2">
+        <p>Producto 10 rosa con blillos - $1000</p>
+        <button class="agregar-al-carrito" data-producto="Producto 2 cafe" data-precio="1000">
+          Agregar
+        </button>
+      </div>
+
+    <!-- 🛍️ Sección del carrito -->
+    <div class="carrito">
+      <h2>Carrito</h2>
+      <div id="carrito"></div>
+      <p id="total">Total: $0</p>
+    </div>
+  </main>
+
+  <script>
+    /* ⚙️ JavaScript */
+
+    let carrito = [];
+    let total = 0;
+
+    document.querySelectorAll('.agregar-al-carrito').forEach(button => {
+      button.addEventListener('click', () => {
+        const producto = button.dataset.producto;
+        const precio = parseInt(button.dataset.precio);
+        agregarAlCarrito(producto, precio);
+      });
+    });
+
+    function agregarAlCarrito(producto, precio) {
+      carrito.push({ producto, precio });
+      total += precio;
+      mostrarCarrito();
+    }
+
+    function mostrarCarrito() {
+      const carritoHTML = carrito
+        .map(item => `<p>${item.producto} - $${item.precio}</p>`)
+        .join('');
+      
+      document.getElementById('carrito').innerHTML = carritoHTML;
+      document.getElementById('total').innerText = `Total: $${total}`;
+
+    }
+    
+  </script>
+  <center>
+  <button><a href="efectivo.html" >pago en efectivo</button></a>
+  <button><a href="pagina.html" >pago con tarjeta</button></a>
+  
+</center>
+</body>
+</html>
